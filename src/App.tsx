@@ -1,22 +1,23 @@
-import { useChatStore } from './store/useChatStore';
-import { AuthScreen } from './components/auth/AuthScreen';
-import { ChatLayout } from './components/chat/ChatLayout';
+import { useChatStore } from "./store/useChatStore";
+import { AuthScreen } from "./components/auth/AuthScreen";
+import { ChatLayout } from "./components/chat/ChatLayout";
 
 /**
  * Корневой компонент приложения.
  * Маршрутизация на уровне состояния:
- * - Есть креды (idInstance + apiTokenInstance) → ChatLayout
- * - Нет кредов → AuthScreen
+ * - Если пользователь авторизован (authStep === "authenticated") → ChatLayout
+ * - В противном случае → AuthScreen
  *
  * Благодаря persist middleware Zustand, после перезагрузки страницы
- * креды восстанавливаются из localStorage, и пользователь сразу
- * попадает в чат-интерфейс, минуя экран авторизации.
+ * состояние авторизации восстанавливается из localStorage, и пользователь
+ * может сразу попасть в чат-интерфейс, минуя экран авторизации.
  */
 function App() {
-  const idInstance = useChatStore((s) => s.idInstance);
-  const apiTokenInstance = useChatStore((s) => s.apiTokenInstance);
+  // Получаем текущий шаг авторизации из стора
+  const authStep = useChatStore((s) => s.authStep);
 
-  const isAuthenticated = Boolean(idInstance && apiTokenInstance);
+  // Проверяем, авторизован ли пользователь
+  const isAuthenticated = authStep === "authenticated";
 
   return isAuthenticated ? <ChatLayout /> : <AuthScreen />;
 }

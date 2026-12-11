@@ -1,104 +1,104 @@
-# Telegram Lite Client
+# Телеграм Лайт
 
-A small Telegram web client built with React and TypeScript. It talks to
-Telegram directly through MTProto using [GramJS](https://github.com/gram-js/gramjs),
-so there's no backend, no proxy, and no third-party API service in between.
+Небольшой веб-клиент Telegram, созданный на React и TypeScript. Он общается с
+Telegram напрямую через MTProto, используя [GramJS](https://github.com/gram-js/gramjs),
+поэтому здесь нет бэкенда, прокси и сторонних API-сервисов.
 
-I built this as a learning project and decided to open source it. It's not
-trying to replace the official clients — it does one thing (text messaging)
-and tries to do it cleanly.
+Я создал этот проект в учебных целях и решил открыть его исходный код. Он не
+пытается заменить официальные клиенты — он делает одну вещь (обмен текстовыми
+сообщениями) и старается делать её чисто.
 
-## What it does
+## Что он умеет
 
-- Sign in with your phone number and the code Telegram sends you
-- Two-factor authentication is supported
-- Chat list and message view
-- Send and receive text messages
-- Session is kept in `localStorage` so you don't have to log in every time
-- Turkish UI (the code comments are Turkish too)
-- No media, no files, no stickers — text only
+- Вход по номеру телефона и коду, который присылает Telegram
+- Поддержка двухфакторной аутентификации
+- Список чатов и просмотр сообщений
+- Отправка и получение текстовых сообщений
+- Сессия сохраняется в `localStorage`, чтобы не приходилось входить каждый раз
+- Русский интерфейс (комментарии в коде тоже на русском)
+- Без медиа, файлов и стикеров — только текст
 
-## Stack
+## Стек
 
-Nothing exotic here. React 19, Vite 7, TypeScript, Tailwind v3 for styles,
-Zustand for state. GramJS handles the Telegram side.
+Ничего экзотического. React 19, Vite 7, TypeScript, Tailwind v3 для стилей,
+Zustand для управления состоянием. GramJS отвечает за взаимодействие с Telegram.
 
-## Getting it running
+## Как запустить
 
-You'll need your own Telegram API credentials. Telegram doesn't hand these
-out automatically — you have to register an app.
+Вам понадобятся собственные учётные данные Telegram API. Telegram не выдаёт их
+автоматически — нужно зарегистрировать приложение.
 
-1. Go to https://my.telegram.org and log in with your phone number
-2. Open "API development tools"
-3. Create a new application (any name and short name will do)
-4. Copy the `api_id` and `api_hash` it gives you
+1. Перейдите на https://my.telegram.org и войдите по номеру телефона
+2. Откройте «API development tools»
+3. Создайте новое приложение (подойдёт любое имя и короткое имя)
+4. Скопируйте выданные `api_id` и `api_hash`
 
-Then:
+Затем:
 git clone git@github.com:elmira-muftz/telegram-lite-client.git
 cd telegram-lite-client
 npm install
 cp .env.example .env.local
-Open .env.local and replace the XX placeholders with your values:
+Откройте .env.local и замените плейсхолдеры XX на свои значения:
 
 env
 VITE_TELEGRAM_API_ID=123456
 VITE_TELEGRAM_API_HASH=your_hash_here
-Start the dev server:
+Запустите сервер разработки:
 
 npm run dev
-It'll be at http://localhost:5173.
+Он будет доступен по адресу http://localhost:5173.
 
-For a production build:
+Для production-сборки:
 npm run build
 npm run preview
-How it works
-The auth flow is three steps because Telegram's is three steps: phone
-number, then the code, then the 2FA password if you have one set. Each
-step calls a different method on the GramJS client and the store tracks
-which step we're on.
+Как это работает
+Процесс авторизации состоит из трёх шагов, потому что у Telegram их три: номер
+телефона, затем код, затем пароль 2FA, если он у вас установлен. Каждый шаг
+вызывает свой метод в клиенте GramJS, а стор отслеживает текущий шаг.
 
-Once you're in, the client connects over MTProto and stays connected.
-Messages go out through client.sendMessage(). Incoming messages aren't
-wired up yet — that needs an event handler on Api.UpdateNewMessage
-which I haven't gotten around to. It's the next thing on the list.
+После входа клиент подключается по MTProto и остаётся на связи.
+Сообщения отправляются через client.sendMessage(). Входящие сообщения пока
+не настроены — для этого нужен обработчик событий на Api.UpdateNewMessage,
+до которого у меня ещё не дошли руки. Это следующий пункт в списке.
 
-Sessions are stored as a string in localStorage. Logging out clears it.
-The .env.local file is gitignored so your API credentials never end up
-in the repo.
+Сессии хранятся в виде строки в localStorage. При выходе из аккаунта они
+очищаются. Файл .env.local добавлен в .gitignore, поэтому ваши учётные
+данные API никогда не попадут в репозиторий.
 
-Project layout
-text
+Структура проекта
+
 src/
 ├── components/
-│ ├── auth/AuthScreen.tsx # phone → code → 2FA
+│ ├── auth/AuthScreen.tsx # телефон → код → 2FA
 │ ├── chat/
-│ │ ├── ChatLayout.tsx # two-panel shell
-│ │ ├── ChatList.tsx # left sidebar
-│ │ ├── ChatWindow.tsx # right panel
+│ │ ├── ChatLayout.tsx # двухпанельный каркас
+│ │ ├── ChatList.tsx # левая панель
+│ │ ├── ChatWindow.tsx # правая панель
 │ │ ├── MessageBubble.tsx
 │ │ └── MessageInput.tsx
 │ └── modals/NewChatModal.tsx
-├── services/telegramClient.ts # GramJS wrapper
-├── store/useChatStore.ts # Zustand store
+├── services/telegramClient.ts # обёртка GramJS
+├── store/useChatStore.ts # стор Zustand
 ├── types/index.ts
 ├── utils/phoneFormat.ts
 ├── App.tsx
 └── main.tsx
-A few things to know
-This is a client-side app. Your API credentials and session token live in
-the browser. That's fine for a demo or personal use, but if you're
-thinking about deploying this for other people, you'd want a backend that
-holds the credentials instead.
 
-Also worth reading Telegram's Terms of Service
-before you point this at a real account. Automated clients and unofficial
-apps have rules.
+Несколько важных замечаний
+Это клиентское приложение. Ваши учётные данные API и токен сессии хранятся в
+браузере. Это нормально для демо или личного использования, но если вы
+собираетесь развернуть это для других людей, вам понадобится бэкенд, который
+будет хранить учётные данные.
 
-License
-MIT. Do whatever you want with it.
+Также стоит прочитать Условия использования Telegram
+(https://telegram.org/tos), прежде чем подключать это к реальному аккаунту.
+Для автоматизированных клиентов и неофициальных приложений есть свои правила.
 
-## Push
+Лицензия
+MIT. Делайте с этим что хотите.
+
+Отправка изменений (Push)
 
 git add README.md
-git commit -m "docs: rewrite README in English for open source release"
+git commit -m "docs: перевод README на русский язык"
 git push origin main

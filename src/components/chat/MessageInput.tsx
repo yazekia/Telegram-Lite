@@ -25,7 +25,7 @@ export function MessageInput({ peerId }: MessageInputProps) {
       });
       setText("");
     } catch (e) {
-      console.error("Failed to send message:", e);
+      console.error("Не удалось отправить сообщение:", e);
     } finally {
       setSending(false);
     }
@@ -42,7 +42,7 @@ export function MessageInput({ peerId }: MessageInputProps) {
             handleSend();
           }
         }}
-        placeholder="Type a message..."
+        placeholder="Введите сообщение..."
         className="flex-1 resize-none rounded-lg bg-slate-700 p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
         rows={1}
       />
@@ -51,7 +51,7 @@ export function MessageInput({ peerId }: MessageInputProps) {
         disabled={!text.trim() || sending}
         className="rounded-lg bg-emerald-600 px-6 font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
       >
-        {sending ? "Sending..." : "Send"}
+        {sending ? "Отправка..." : "Отправить"}
       </button>
     </div>
   );

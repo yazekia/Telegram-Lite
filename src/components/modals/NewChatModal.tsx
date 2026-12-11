@@ -23,7 +23,7 @@ export const NewChatModal = ({ isOpen, onClose }: NewChatModalProps) => {
     }
   }, [isOpen]);
 
-  // Close on ESC key
+  // Закрытие по клавише ESC
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -39,14 +39,14 @@ export const NewChatModal = ({ isOpen, onClose }: NewChatModalProps) => {
 
     const trimmed = peerId.trim();
     if (!trimmed) {
-      setError("Please enter a username or phone number");
+      setError("Пожалуйста, введите имя пользователя или номер телефона");
       return;
     }
 
-    // Basic validation (assuming it's a phone number for now)
+    // Базовая проверка (пока предполагаем, что это номер телефона)
     if (trimmed.startsWith("+") || /^\d+$/.test(trimmed)) {
       if (!isValidPhone(trimmed)) {
-        setError("Invalid phone number.");
+        setError("Неверный номер телефона.");
         return;
       }
     }
@@ -68,7 +68,7 @@ export const NewChatModal = ({ isOpen, onClose }: NewChatModalProps) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-700">
-          <h2 className="text-white font-semibold text-lg">New Chat</h2>
+          <h2 className="text-white font-semibold text-lg">Новый чат</h2>
           <button
             type="button"
             onClick={onClose}
@@ -81,7 +81,7 @@ export const NewChatModal = ({ isOpen, onClose }: NewChatModalProps) => {
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           <div>
             <label className="block text-sm font-medium text-slate-300 mb-1">
-              Phone Number or Username
+              Номер телефона или имя пользователя
             </label>
             <input
               ref={inputRef}
@@ -103,13 +103,13 @@ export const NewChatModal = ({ isOpen, onClose }: NewChatModalProps) => {
               onClick={onClose}
               className="flex-1 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition"
             >
-              Cancel
+              Отмена
             </button>
             <button
               type="submit"
               className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg transition"
             >
-              Create
+              Создать
             </button>
           </div>
         </form>

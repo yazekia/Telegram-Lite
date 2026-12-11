@@ -3,8 +3,8 @@ import { useChatStore } from "../../store/useChatStore";
 import { NewChatModal } from "../modals/NewChatModal";
 
 /**
- * Formats the time of the last message for the chat list preview.
- * Today → HH:MM, otherwise → DD.MM.YYYY
+ * Форматирует время последнего сообщения для превью в списке чатов.
+ * Сегодня → ЧЧ:ММ, иначе → ДД.ММ.ГГГГ
  */
 const formatPreviewTime = (timestamp?: number): string => {
   if (!timestamp) return "";
@@ -30,8 +30,8 @@ const formatPreviewTime = (timestamp?: number): string => {
 };
 
 /**
- * Left panel: header, "New Chat" and "Logout" buttons, and the chat list.
- * The list is sorted by the last message time (newest first).
+ * Левая панель: заголовок, кнопки «Новый чат» и «Выйти», а также список чатов.
+ * Список отсортирован по времени последнего сообщения (сначала новые).
  */
 export const ChatList = () => {
   const [isNewChatOpen, setIsNewChatOpen] = useState(false);
@@ -41,7 +41,7 @@ export const ChatList = () => {
   const setActiveChat = useChatStore((s) => s.setActiveChat);
   const logout = useChatStore((s) => s.logout);
 
-  // Sort chats by last message time (newest first)
+  // Сортируем чаты по времени последнего сообщения (сначала новые)
   const chatList = Object.values(chats).sort((a, b) => {
     const aTime = a.lastMessageTime ?? 0;
     const bTime = b.lastMessageTime ?? 0;
@@ -54,17 +54,17 @@ export const ChatList = () => {
 
   return (
     <div className="w-full h-full flex flex-col bg-slate-800 border-r border-slate-700">
-      {/* Header & Buttons */}
+      {/* Заголовок и кнопки */}
       <div className="px-4 py-4 border-b border-slate-700">
         <div className="flex items-center justify-between mb-3">
-          <h1 className="text-white font-bold text-lg">Telegram Lite</h1>
+          <h1 className="text-white font-bold text-lg">Телеграм Лайт</h1>
           <button
             type="button"
             onClick={handleLogout}
             className="text-xs text-slate-400 hover:text-red-400 transition"
-            title="Log out of account"
+            title="Выйти из аккаунта"
           >
-            Logout
+            Выйти
           </button>
         </div>
 
@@ -73,18 +73,18 @@ export const ChatList = () => {
           onClick={() => setIsNewChatOpen(true)}
           className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg transition"
         >
-          New Chat
+          Новый чат
         </button>
       </div>
 
-      {/* Chat List */}
+      {/* Список чатов */}
       <div className="flex-1 overflow-y-auto">
         {chatList.length === 0 ? (
           <div className="flex items-center justify-center h-full px-6">
             <div className="text-center">
-              <p className="text-slate-400 text-sm mb-1">No chats yet</p>
+              <p className="text-slate-400 text-sm mb-1">Чатов пока нет</p>
               <p className="text-slate-500 text-xs">
-                Click "New Chat" to start
+                Нажмите «Новый чат», чтобы начать
               </p>
             </div>
           </div>
@@ -112,7 +112,7 @@ export const ChatList = () => {
                       )}
                     </div>
                     <p className="text-slate-400 text-xs truncate">
-                      {chat.lastMessage ?? "No messages"}
+                      {chat.lastMessage ?? "Нет сообщений"}
                     </p>
                   </button>
                 </li>
@@ -122,22 +122,22 @@ export const ChatList = () => {
         )}
       </div>
 
-      {/* Footer */}
+      {/* Подвал */}
       <div className="px-4 py-3 border-t border-slate-700/50 text-center bg-slate-800/50">
         <p className="text-[10px] text-slate-500">
-          Powered by{" "}
+          Работает на{" "}
           <a
-            href="https://kemalcase.com.tr"
+            href="https://zekia.org"
             target="_blank"
             rel="noopener noreferrer"
             className="text-slate-400 hover:text-emerald-400 transition-colors font-medium"
           >
-            KemalCase
+            Я Зекиа
           </a>
         </p>
       </div>
 
-      {/* New Chat Modal */}
+      {/* Модальное окно «Новый чат» */}
       <NewChatModal
         isOpen={isNewChatOpen}
         onClose={() => setIsNewChatOpen(false)}

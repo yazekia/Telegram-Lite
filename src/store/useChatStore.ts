@@ -3,14 +3,14 @@ import { persist } from "zustand/middleware";
 import type { Message, Chat, AuthStep } from "../types";
 
 interface ChatState {
-  // ===== Auth =====
+  // ===== Аутентификация =====
   authStep: AuthStep;
   phoneNumber: string;
   setAuthStep: (step: AuthStep) => void;
   setPhoneNumber: (phone: string) => void;
   logout: () => void;
 
-  // ===== Chats =====
+  // ===== Чаты =====
   chats: Record<string, Chat>;
   messages: Record<string, Message[]>;
   activeChat: string | null;
@@ -23,7 +23,7 @@ interface ChatState {
 export const useChatStore = create<ChatState>()(
   persist(
     (set, get) => ({
-      // ===== Auth =====
+      // ===== Аутентификация =====
       authStep: "phone",
       phoneNumber: "",
       setAuthStep: (step) => set({ authStep: step }),
@@ -40,7 +40,7 @@ export const useChatStore = create<ChatState>()(
         });
       },
 
-      // ===== Chats =====
+      // ===== Чаты =====
       chats: {},
       messages: {},
       activeChat: null,
@@ -68,7 +68,7 @@ export const useChatStore = create<ChatState>()(
         const { messages, chats } = get();
         const existing = messages[peerId] ?? [];
 
-        // Prevent duplicates
+        // Предотвращаем дублирование
         if (existing.some((m) => m.id === message.id)) return;
 
         const updatedMessages = {

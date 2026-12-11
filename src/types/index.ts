@@ -1,27 +1,27 @@
-// Telegram peer type
+// Тип собеседника в Telegram
 export interface TelegramPeer {
-  id: string; // Telegram user/chat ID (as string)
-  displayName: string; // Display name (username or phone)
-  username?: string; // @username (if available)
-  phoneNumber?: string; // Phone number (if available)
+  id: string; // ID пользователя/чата Telegram (в виде строки)
+  displayName: string; // Отображаемое имя (имя пользователя или номер телефона)
+  username?: string; // @username (если доступен)
+  phoneNumber?: string; // Номер телефона (если доступен)
 }
 
-// Single message structure
+// Структура одного сообщения
 export interface Message {
-  id: string; // Unique message ID
-  peerId: string; // Which chat it belongs to
-  text: string; // Message text
-  timestamp: number; // Unix ms
-  isOutgoing: boolean; // true → sent by us, false → received
+  id: string; // Уникальный ID сообщения
+  peerId: string; // К какому чату относится
+  text: string; // Текст сообщения
+  timestamp: number; // Unix-время в мс
+  isOutgoing: boolean; // true → отправлено нами, false → получено
 }
 
-// Chat metadata structure
+// Структура метаданных чата
 export interface Chat {
-  peerId: string; // Telegram user/chat ID
-  displayName: string; // Display name
-  lastMessage?: string; // Last message text for preview
-  lastMessageTime?: number; // Timestamp for sorting previews
+  peerId: string; // ID пользователя/чата Telegram
+  displayName: string; // Отображаемое имя
+  lastMessage?: string; // Текст последнего сообщения для превью
+  lastMessageTime?: number; // Временная метка для сортировки превью
 }
 
-// Telegram authentication steps
+// Этапы аутентификации в Telegram
 export type AuthStep = "phone" | "code" | "password" | "authenticated";

@@ -24,7 +24,7 @@ export const AuthScreen = () => {
     setError(null);
 
     if (!isValidPhone(phone)) {
-      setError("Please enter a valid phone number (at least 10 digits).");
+      setError("Введите корректный номер телефона (не менее 10 цифр).");
       return;
     }
 
@@ -35,7 +35,9 @@ export const AuthScreen = () => {
       setPhoneNumber(phone);
       setStep("code");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not send code.");
+      setError(
+        err instanceof Error ? err.message : "Не удалось отправить код.",
+      );
     } finally {
       setLoading(false);
     }
@@ -46,7 +48,7 @@ export const AuthScreen = () => {
     setError(null);
 
     if (!code.trim()) {
-      setError("Please enter the verification code.");
+      setError("Пожалуйста, введите проверочный код.");
       return;
     }
 
@@ -55,7 +57,7 @@ export const AuthScreen = () => {
       await signIn(phone, phoneCodeHash, code.trim());
       setAuthStep("authenticated");
     } catch (err: unknown) {
-      // Check if 2FA password is needed
+      // Проверьте, требуется ли пароль для двухфакторной аутентификации (2FA)
       if (
         err &&
         typeof err === "object" &&
@@ -66,7 +68,7 @@ export const AuthScreen = () => {
         setStep("password");
       } else {
         setError(
-          err instanceof Error ? err.message : "Code verification failed.",
+          err instanceof Error ? err.message : "Проверка кода не удалась.",
         );
       }
     } finally {
@@ -79,7 +81,7 @@ export const AuthScreen = () => {
     setError(null);
 
     if (!password.trim()) {
-      setError("Please enter your two-factor authentication password.");
+      setError("Пожалуйста, введите пароль для двухфакторной аутентификации.");
       return;
     }
 
@@ -89,7 +91,7 @@ export const AuthScreen = () => {
       setAuthStep("authenticated");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Password verification failed.",
+        err instanceof Error ? err.message : "Проверка пароля не удалась.",
       );
     } finally {
       setLoading(false);
@@ -101,10 +103,10 @@ export const AuthScreen = () => {
       <div className="w-full max-w-md bg-slate-800 rounded-2xl shadow-2xl p-8">
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-bold text-white mb-2">
-            Telegram Lite Client
+            Облегчённый клиент Telegram
           </h1>
           <p className="text-slate-400 text-sm">
-            Open source Telegram web client
+            Открытый исходный код Telegram веб-клиента
           </p>
         </div>
 
@@ -115,7 +117,7 @@ export const AuthScreen = () => {
                 htmlFor="phone"
                 className="block text-sm font-medium text-slate-300 mb-1"
               >
-                Phone Number
+                Номер телефона
               </label>
               <input
                 id="phone"
@@ -142,7 +144,7 @@ export const AuthScreen = () => {
               disabled={loading}
               className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg transition disabled:opacity-50"
             >
-              {loading ? "Sending..." : "Send Code"}
+              {loading ? "Отправка..." : "Отправить код"}
             </button>
           </form>
         )}
@@ -150,14 +152,14 @@ export const AuthScreen = () => {
         {step === "code" && (
           <form onSubmit={handleVerifyCode} className="space-y-4">
             <p className="text-sm text-slate-300">
-              Enter the code sent to {formatPhoneForDisplay(phone)}.
+              Введите код, отправленный на {formatPhoneForDisplay(phone)}.
             </p>
             <div>
               <label
                 htmlFor="code"
                 className="block text-sm font-medium text-slate-300 mb-1"
               >
-                Verification Code
+                Проверочный код
               </label>
               <input
                 id="code"
@@ -179,7 +181,7 @@ export const AuthScreen = () => {
               disabled={loading}
               className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg transition disabled:opacity-50"
             >
-              {loading ? "Verifying..." : "Verify"}
+              {loading ? "Проверка..." : "Подтвердить"}
             </button>
           </form>
         )}
@@ -187,14 +189,14 @@ export const AuthScreen = () => {
         {step === "password" && (
           <form onSubmit={handleVerifyPassword} className="space-y-4">
             <p className="text-sm text-slate-300">
-              Enter your two-step verification password.
+              Введите пароль для двухфакторной аутентификации.
             </p>
             <div>
               <label
                 htmlFor="password"
                 className="block text-sm font-medium text-slate-300 mb-1"
               >
-                2FA Password
+                Пароль для двухфакторной аутентификации
               </label>
               <input
                 id="password"
@@ -216,14 +218,14 @@ export const AuthScreen = () => {
               disabled={loading}
               className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg transition disabled:opacity-50"
             >
-              {loading ? "Verifying..." : "Sign In"}
+              {loading ? "Проверка..." : "Войти"}
             </button>
           </form>
         )}
 
         <div className="mt-8 text-center space-y-2">
           <p className="text-xs text-slate-500 leading-relaxed">
-            Get your API_ID and API_HASH from{" "}
+            Получите ваш API_ID и API_HASH на{" "}
             <a
               href="https://my.telegram.org"
               target="_blank"
@@ -235,14 +237,14 @@ export const AuthScreen = () => {
             .
           </p>
           <p className="text-xs text-slate-600">
-            Powered by{" "}
+            Работает на{" "}
             <a
               href="https://kemalcase.com.tr"
               target="_blank"
               rel="noopener noreferrer"
               className="text-slate-400 hover:text-emerald-400 transition-colors font-medium"
             >
-              KemalCase
+              Я Зекиа
             </a>
           </p>
         </div>

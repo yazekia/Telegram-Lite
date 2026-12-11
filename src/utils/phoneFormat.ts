@@ -1,13 +1,13 @@
 /**
- * Cleans the phone number by removing all non-numeric characters.
+ * Очищает номер телефона, удаляя все нецифровые символы.
  */
 export const cleanPhone = (phone: string): string => {
   return phone.replace(/\D/g, "");
 };
 
 /**
- * Basic validation of the phone number.
- * Telegram generally requires 7 to 15 digits (international standard).
+ * Базовая проверка номера телефона.
+ * Telegram обычно требует от 7 до 15 цифр (международный стандарт).
  */
 export const isValidPhone = (phone: string): boolean => {
   const cleaned = cleanPhone(phone);
@@ -15,7 +15,7 @@ export const isValidPhone = (phone: string): boolean => {
 };
 
 /**
- * Displays the phone number in a user-friendly format.
+ * Отображает номер телефона в удобном для пользователя формате.
  */
 export const formatPhoneForDisplay = (phone: string): string => {
   const cleaned = cleanPhone(phone);
